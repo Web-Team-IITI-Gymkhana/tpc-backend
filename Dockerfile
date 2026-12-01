@@ -21,6 +21,9 @@ FROM node:24-trixie-slim
 # This stage has its own filesystem and also needs Yarn Classic.
 RUN npm install --global --force yarn@1.22.22
 
+# This stage has its own filesystem and also needs Yarn Classic.
+RUN npm install --global --force yarn@1.22.22
+
 # Install pdflatex for LaTeX PDF compilation
 RUN apt-get update && apt-get install -y --no-install-recommends \
     texlive-latex-base \
