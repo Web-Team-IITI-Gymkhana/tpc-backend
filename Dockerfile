@@ -1,4 +1,5 @@
-FROM node:lts AS builder
+# Keep both stages on Node 24: the locked JWT dependencies require SlowBuffer.
+FROM node:24-trixie AS builder
 
 # Install Yarn Classic explicitly, replacing any version bundled with Node.
 RUN npm install --global --force yarn@1.22.22
@@ -15,7 +16,7 @@ COPY . .
 
 RUN yarn build
 
-FROM node:lts-slim
+FROM node:24-trixie-slim
 
 # This stage has its own filesystem and also needs Yarn Classic.
 RUN npm install --global --force yarn@1.22.22
@@ -40,6 +41,9 @@ COPY migrations ./migrations
 COPY config ./config
 
 RUN yarn install --production --frozen-lockfile
+
+# Catch runtime dependency incompatibilities before publishing the image.
+RUN node -e "require('jsonwebtoken'); require('passport-jwt')"
 
 COPY --from=builder /usr/src/app/dist ./dist
 
