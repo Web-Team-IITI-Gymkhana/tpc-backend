@@ -1,4 +1,7 @@
-FROM node:lts as builder
+FROM node:lts AS builder
+
+# Install Yarn Classic explicitly, replacing any version bundled with Node.
+RUN npm install --global --force yarn@1.22.22
 
 # Create app directory
 WORKDIR /usr/src/app
@@ -14,6 +17,9 @@ RUN yarn build
 
 FROM node:lts-slim
 
+# This stage has its own filesystem and also needs Yarn Classic.
+RUN npm install --global --force yarn@1.22.22
+
 # Install pdflatex for LaTeX PDF compilation
 RUN apt-get update && apt-get install -y --no-install-recommends \
     texlive-latex-base \
@@ -21,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     texlive-fonts-recommended \
     && rm -rf /var/lib/apt/lists/*
 
-ENV NODE_ENV production
+ENV NODE_ENV=production
 USER node
 
 # Create app directory
