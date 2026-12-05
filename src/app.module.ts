@@ -37,6 +37,9 @@ import { RecruiterViewModule } from "./recruiter-view/recruiter-view.module";
 import { ExternalOpportunitiesModule } from "./externalOpportunities/externalOpportunities.module";
 import { TpcMemberViewModule } from "./tpc-member-view/tpc-member-view.module";
 import { ClashesModule } from "./clashes/clashes.module";
+import { ThrottlerModule } from "@nestjs/throttler";
+import { RecruiterFeedbackModule } from "./feedback/recruiter/recruiter-feedback.module";
+import { AdminFeedbackModule } from "./feedback/admin/admin-feedback.module";
 
 import { AdminModule } from "./admin/admin.module";
 import { NoticeboardModule } from "./noticeboard/noticeboard.module";
@@ -87,6 +90,8 @@ import { SentryModule } from "@sentry/nestjs/setup";
     ExternalOpportunitiesModule,
     TpcMemberViewModule,
     ClashesModule,
+    RecruiterFeedbackModule,
+    AdminFeedbackModule,
 
     AdminModule,
     NoticeboardModule,
